@@ -1,0 +1,30 @@
+name: weekly report
+
+# Every Monday at 13:00 UTC (8 AM Eastern in winter), build the weekly help desk
+# report from fresh simulated data and commit it to reports/weekly_report.md.
+# "Run workflow" on the Actions tab runs it on demand.
+on:
+  schedule:
+    - cron: "0 13 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m helpdesk.report --out reports/weekly_report.md
+      - name: Commit the report if it changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/weekly_report.md
+          git diff --cached --quiet || git commit -m "Weekly help desk report (simulated data)"
+          git push
