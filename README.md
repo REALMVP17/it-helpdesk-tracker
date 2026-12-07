@@ -10,7 +10,7 @@
 targets (SLAs), suggests a category and priority for each new ticket, keeps a device inventory,
 flags account security risks, and writes a weekly report automatically.
 
-**[▶ Live demo](https://YOUR-APP-NAME.streamlit.app)** · [Sample weekly report](reports/weekly_report.md) · [Quick start](#quick-start)
+**[▶ Live demo](https://desktracker-rod.streamlit.app/)** · [Sample weekly report](reports/weekly_report.md) · [Quick start](#quick-start)
 
 > [!IMPORTANT]
 > **All data in this project is simulated.** Every employee, account, device and ticket is randomly
